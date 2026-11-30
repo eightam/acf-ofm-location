@@ -11,6 +11,12 @@
     'use strict';
 
     var LAYER_ID = 'swisstopo-swissimage';
+    var SVG_NS = 'http://www.w3.org/2000/svg';
+    // Line icons (24x24, stroke) shown instead of the labels on narrow screens.
+    var ICONS = {
+        map: ['M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z', 'M9 3v15', 'M15 6v15'],
+        satellite: ['M13 7L9 3 5 7l4 4', 'M17 11l4 4-4 4-4-4', 'M8 12l4 4 6-6-4-4z', 'M16 8l3-3', 'M9 21a6 6 0 0 0-6-6']
+    };
     var DEFAULTS = {
         tiles: 'https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/{z}/{x}/{y}.jpeg',
         // SWISSIMAGE coverage (Switzerland, Liechtenstein and the border strip). No requests outside it.
@@ -40,8 +46,8 @@
         this._container.setAttribute('role', 'group');
 
         this._buttons = {
-            map: this._button(labels.map, false),
-            satellite: this._button(labels.satellite, true)
+            map: this._button(labels.map, 'map', false),
+            satellite: this._button(labels.satellite, 'satellite', true)
         };
 
         this._ensureLayer = function () { self._addLayer(); };
@@ -68,12 +74,30 @@
         this._render();
     };
 
-    SatelliteToggle.prototype._button = function (label, satellite) {
+    SatelliteToggle.prototype._button = function (label, icon, satellite) {
         var self = this;
         var button = document.createElement('button');
         button.type = 'button';
         button.className = 'satellite-toggle-button';
-        button.textContent = label;
+        button.title = label;
+        button.setAttribute('aria-label', label);
+
+        var svg = document.createElementNS(SVG_NS, 'svg');
+        svg.setAttribute('class', 'satellite-toggle-icon');
+        svg.setAttribute('viewBox', '0 0 24 24');
+        svg.setAttribute('aria-hidden', 'true');
+        ICONS[icon].forEach(function (d) {
+            var path = document.createElementNS(SVG_NS, 'path');
+            path.setAttribute('d', d);
+            svg.appendChild(path);
+        });
+        button.appendChild(svg);
+
+        var text = document.createElement('span');
+        text.className = 'satellite-toggle-label';
+        text.textContent = label;
+        button.appendChild(text);
+
         button.addEventListener('click', function (e) {
             e.preventDefault();
             e.stopPropagation();

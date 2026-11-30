@@ -20,6 +20,30 @@
     box-shadow: none !important;
     cursor: pointer !important;
 }
+.maplibregl-ctrl-group.satellite-toggle .satellite-toggle-icon {
+    display: none;
+    width: 18px;
+    height: 18px;
+    margin: 0 auto;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+/* Phones: icons instead of words (labels stay as title and aria-label). */
+@media (max-width: 600px) {
+    .maplibregl-ctrl-group.satellite-toggle .satellite-toggle-button {
+        width: 29px !important;
+        padding: 0 !important;
+    }
+    .maplibregl-ctrl-group.satellite-toggle .satellite-toggle-icon {
+        display: block;
+    }
+    .maplibregl-ctrl-group.satellite-toggle .satellite-toggle-label {
+        display: none;
+    }
+}
 .maplibregl-ctrl-group.satellite-toggle .satellite-toggle-button + .satellite-toggle-button {
     border-left: 1px solid #ddd !important;
 }
