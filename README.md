@@ -5,7 +5,7 @@ Tags: acf, advanced custom fields, location, map, maplibre, openstreetmap, geoco
 Requires at least: 5.8
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 1.0.2
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -17,6 +17,7 @@ A simple, lightweight location field for Advanced Custom Fields using MapLibre G
 
 - **MapLibre GL** powered interactive maps
 - **OpenFreeMap** tiles (customizable style URL)
+- **Karte/Satellit switch**: optional swisstopo SWISSIMAGE aerial imagery (no API key, covers Switzerland and the border strip)
 - **Dual geocoding support**: Photon (photon.komoot.io) or Nominatim (nominatim.openstreetmap.org)
 - **Multiple input methods**: Search, click on map, or drag marker
 - **Comprehensive data storage**: Full address plus individual components
@@ -223,6 +224,7 @@ You should have received a copy of the GNU General Public License along with thi
 
 - **MapLibre GL JS**: https://maplibre.org
 - **OpenFreeMap**: https://openfreemap.org
+- **swisstopo SWISSIMAGE**: https://www.swisstopo.admin.ch (© swisstopo)
 - **Photon**: https://photon.komoot.io
 - **Nominatim**: https://nominatim.openstreetmap.org
 
