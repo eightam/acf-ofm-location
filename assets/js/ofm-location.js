@@ -50,6 +50,11 @@
 		// Add navigation controls
 		map.addControl(new maplibregl.NavigationControl(), 'top-right');
 
+		// Karte/Satellit layer switch (current style stays the default)
+		if (typeof SatelliteToggle !== 'undefined') {
+			map.addControl(new SatelliteToggle(), 'top-left');
+		}
+
 		let marker = null;
 
 		// Add existing marker if location is set

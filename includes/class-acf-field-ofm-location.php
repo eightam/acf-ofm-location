@@ -361,11 +361,15 @@ class ACF_Field_OFM_Location extends acf_field {
 		wp_enqueue_style( 'maplibre-gl', $url . 'assets/lib/maplibre-gl/maplibre-gl.css', array(), '4.7.1' );
 		wp_enqueue_script( 'maplibre-gl', $url . 'assets/lib/maplibre-gl/maplibre-gl.js', array(), '4.7.1', true );
 
+		// Karte/Satellit layer switch (swisstopo SWISSIMAGE, no API key)
+		wp_enqueue_style( 'acf-ofm-location-satellite', $url . 'assets/css/satellite-toggle.css', array( 'maplibre-gl' ), $version );
+		wp_enqueue_script( 'acf-ofm-location-satellite', $url . 'assets/js/satellite-toggle.js', array( 'maplibre-gl' ), $version, true );
+
 		// Plugin CSS
 		wp_enqueue_style( 'acf-ofm-location', $url . 'assets/css/ofm-location.css', array(), $version );
 
 		// Plugin JS
-		wp_enqueue_script( 'acf-ofm-location', $url . 'assets/js/ofm-location.js', array( 'jquery', 'maplibre-gl', 'acf-input' ), $version, true );
+		wp_enqueue_script( 'acf-ofm-location', $url . 'assets/js/ofm-location.js', array( 'jquery', 'maplibre-gl', 'acf-ofm-location-satellite', 'acf-input' ), $version, true );
 	}
 
 	/**
