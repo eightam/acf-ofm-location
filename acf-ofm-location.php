@@ -3,7 +3,7 @@
  * Plugin Name: ACF OFM Location
  * Plugin URI: https://github.com/eightam/acf-ofm-location
  * Description: A simple location field for ACF using MapLibre GL and OpenFreeMap with geocoding support
- * Version: 1.1.0
+ * Version: 1.1.1
  * Author: 8am GmbH
  * Author URI: https://8am.ch
  * License: GPL v2 or later
@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // Define plugin constants
-define( 'ACF_OFM_LOCATION_VERSION', '1.1.0' );
+define( 'ACF_OFM_LOCATION_VERSION', '1.1.1' );
 define( 'ACF_OFM_LOCATION_PATH', plugin_dir_path( __FILE__ ) );
 define( 'ACF_OFM_LOCATION_URL', plugin_dir_url( __FILE__ ) );
 
